@@ -82,28 +82,3 @@ docker compose up --build
 
 The SQLite database is persisted in the local `data` directory.
 
-## GitHub upload
-
-Create a repository named `Security-Log-Monitoring-System`, then run from this project folder:
-
-```powershell
-git init
-git add .
-git commit -m "Initial commit: Security Log Monitoring System"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/Security-Log-Monitoring-System.git
-git push -u origin main
-```
-
-Replace `YOUR-USERNAME` with your GitHub username.
-
-## Resume project description
-
-**Security Log Monitoring System | Python, FastAPI, SQLAlchemy, SQLite, JavaScript**
-- Developed a security log monitoring dashboard to ingest, parse, normalize, and analyze authentication and application log records.
-- Implemented severity classification and rule-based detection for repeated failed logins, malware indicators, permission denials, and suspicious downloads.
-- Built REST APIs, searchable event views, summary metrics, and persistent event storage using FastAPI and SQLite.
-
-## Important scope and limitations
-
-This is a learning/portfolio project, not a production SIEM. It analyzes uploaded log files only; it does not collect logs continuously, monitor endpoints, block IP addresses, enrich IP reputation, or guarantee detection of attacks. The brute-force rule operates on each uploaded batch rather than a rolling time window. Treat alerts as leads for investigation, not proof of compromise. Use synthetic or authorized logs and remove secrets/personal data before uploading.
