@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Log Monitor</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header><div><p class="eyebrow">SECURITY OPERATIONS</p><h1>Log Monitoring Center</h1><p class="muted">Upload logs, inspect events, and investigate suspicious patterns.</p></div><span class="status">● SYSTEM ONLINE</span></header>
+<main>
+<section class="upload panel">
+  <div><h2>Ingest log file</h2><p class="muted">UTF-8 .log or .txt using the documented sample format.</p></div>
+  <form id="uploadForm"><input type="file" id="logFile" accept=".log,.txt" required><button>Analyze logs</button></form>
+  <p id="uploadMessage" class="message"></p>
+</section>
+<section class="stats" id="stats">
+  <article class="panel"><span>Total events</span><strong id="total">0</strong></article>
+  <article class="panel"><span>Critical</span><strong id="critical">0</strong></article>
+  <article class="panel"><span>High</span><strong id="high">0</strong></article>
+  <article class="panel"><span>Medium</span><strong id="medium">0</strong></article>
+</section>
+<section class="grid">
+  <article class="panel"><h2>Events by severity</h2><canvas id="severityChart"></canvas></article>
+  <article class="panel"><h2>Top source IPs</h2><div id="topIps" class="top-ips">No data yet</div></article>
+</section>
+<section class="panel">
+  <div class="section-head"><div><h2>Security events</h2><p class="muted">Latest normalized log records</p></div>
+    <div class="filters"><select id="severityFilter"><option value="">All severities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select><button class="secondary" id="refresh">Refresh</button></div>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>Severity</th><th>Event</th><th>Source IP</th><th>User</th><th>Message</th></tr></thead><tbody id="eventRows"><tr><td colspan="6" class="empty">Upload a log file to begin.</td></tr></tbody></table></div>
+</section>
+<p class="footnote">Portfolio demonstration only. Alerts are indicators for investigation, not proof of compromise.</p>
+</main>
+<script src="/static/app.js"></script>
+</body></html>

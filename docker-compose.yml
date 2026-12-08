@@ -1,0 +1,10 @@
+services:
+  security-log-monitor:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////app/data/security_logs.db
+      MAX_UPLOAD_BYTES: 2000000
+    volumes:
+      - ./data:/app/data
